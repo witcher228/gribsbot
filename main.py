@@ -67,7 +67,7 @@ async def start_spamming(chat_id):
                 await asyncio.sleep(60)
 
 # --- Обработчики команд ---
-@dp.message(Command("ebash"))
+@dp.message(Command("gribochki"))
 async def cmd_test(message: types.Message):
     if message.chat.type == 'private':
         return await message.answer("Нах я тебе в личку спамить буду? В группу меня добавь и напиши команду /ebash")
@@ -80,7 +80,7 @@ async def cmd_test(message: types.Message):
     else:
         await message.answer("Рассылка уже активна.")
 
-@dp.message(Command("stop"))
+@dp.message(Command("otkinutsa"))
 async def cmd_stop(message: types.Message):
     chat_id = message.chat.id
     if chat_id in tasks:
