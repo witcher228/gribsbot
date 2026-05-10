@@ -3,14 +3,16 @@ import asyncio
 import logging
 import sys
 from aiogram import Bot, Dispatcher, types
-from aiogram.filters import Command
+from aiogram.filters import Command, CommandObject # Добавлен CommandObject
 
 # Настройка логов
 logging.basicConfig(level=logging.INFO, stream=sys.stdout)
 
 TOKEN = os.getenv('BOT_TOKEN')
-MESSAGE = os.getenv('MESSAGE', 'Грибоеды под грибами МуХоМоРаМи!\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\nГрибоеды под грибами МуХоМоРаМи!')#текст спама, для выноски текста на следующую строку(как при enter), используйте \n, потому что иначе скрипт сломается.
+# Ваш ID (замените на свой, чтобы использовать команду /leave_remote)
+OWNER_ID = 1922783886
 
+MESSAGE = os.getenv('MESSAGE', 'Грибоеды под грибами МуХоМоРаМи!\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\n🍄\nГрибоеды под грибами МуХоМоРаМи!')
 
 DELAY = int(os.getenv('DELAY', '1'))
 DB_FILE = "active_chats.txt"
@@ -55,22 +57,49 @@ async def start_spamming(chat_id):
         except Exception as e:
             logging.error(f"Ошибка в чате {chat_id}: {e}")
             if "retry after" in str(e).lower():
-                # Если поймали флуд-фильтр, ждем сколько просит Telegram
                 wait = int(''.join(filter(str.isdigit, str(e))) or 60)
                 await asyncio.sleep(wait)
             elif "chat not found" in str(e).lower() or "kicked" in str(e).lower():
-                # Если бота выгнали, удаляем чат из базы и стопаем цикл
                 remove_chat(chat_id)
                 break
             else:
-                # При прочих ошибках просто ждем минуту и пробуем снова
                 await asyncio.sleep(60)
 
 # --- Обработчики команд ---
+
+# Новая команда: Дистанционный выход из чата
+@dp.message(Command("leave_remote"))
+async def cmd_leave_remote(message: types.Message, command: CommandObject):
+    # 1. Проверяем, что пишет владелец
+    if message.from_user.id != OWNER_ID:
+        return await message.answer("Доступ запрещен.")
+
+    # 2. Проверяем, ввел ли пользователь ID группы
+    if not command.args:
+        return await message.answer(
+            "Введите ID группы после команды. \n"
+            "Пример: `/leave_remote -100123456789`"
+        )
+
+    target_chat_id = command.args.strip()
+
+    try:
+        # Пытаемся выйти из указанного чата
+        await bot.leave_chat(target_chat_id)
+        # Если в этом чате шел спам, останавливаем задачу и удаляем из БД
+        if int(target_chat_id) in tasks:
+            tasks[int(target_chat_id)].cancel()
+            tasks.pop(int(target_chat_id))
+        remove_chat(target_chat_id)
+        
+        await message.answer(f"✅ Успешно вышел из чата `{target_chat_id}`")
+    except Exception as e:
+        await message.answer(f"❌ Не удалось выйти: {e}")
+
 @dp.message(Command("gribochki"))
 async def cmd_test(message: types.Message):
     if message.chat.type == 'private':
-        return await message.answer("Нах я тебе в личку спамить буду? В группу меня добавь и напиши команду /ebash")
+        return await message.answer("Нах я тебе в личку спамить буду? В группу меня добавь и напиши команду /gribochki")
 
     chat_id = message.chat.id
     if chat_id not in tasks:
@@ -95,7 +124,6 @@ async def main():
         logging.error("Токен не найден")
         return
 
-    # АВТОМАТИЧЕСКИЙ ПОДХВАТ ЗАДАЧ ПРИ СТАРТЕ
     active_ids = get_active_chats()
     logging.info(f"Найдено чатов в базе: {len(active_ids)}")
     
@@ -114,3 +142,16 @@ if __name__ == "__main__":
         asyncio.run(main())
     except (KeyboardInterrupt, SystemExit):
         logging.info("Бот остановлен вручную.")
+
+
+
+
+
+
+
+
+
+
+
+
+
